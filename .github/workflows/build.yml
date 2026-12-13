@@ -21,8 +21,11 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - name: Configurar SDK para Buildozer
-        run: echo "APP_ANDROID_SDK_PATH=$ANDROID_HOME" >> "$GITHUB_ENV"
+      - name: Conectar el SDK con Buildozer
+        run: |
+          mkdir -p "$HOME/.buildozer/android/platform"
+          ln -s "$ANDROID_HOME" "$HOME/.buildozer/android/platform/android-sdk"
+          test -x "$HOME/.buildozer/android/platform/android-sdk/build-tools/35.0.0/aidl"
       - name: Dependencias del sistema
         run: |
           sudo apt-get update
@@ -32,11 +35,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install buildozer cython
-      - name: Guardar caché de Android (SDK/NDK)
-        uses: actions/cache@v4
-        with:
-          path: .buildozer
-          key: buildozer-${{ hashFiles('buildozer.spec') }}
       - name: Recuperar la llave de firma
         run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/nexus.keystore"
       - name: Construir APK firmado

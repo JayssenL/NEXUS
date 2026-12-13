@@ -5,10 +5,11 @@ package.domain = org.nexus
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 source.exclude_dirs = __pycache__,bin,.buildozer
-version = 1.0.5
+version = 1.0.6
 requirements = python3,kivy==2.3.1
 p4a.branch = develop
 p4a.commit = 5865575d81d53617784428ee29f57be2716311ea
+android.release_artifact = apk
 icon.filename = %(source.dir)s/icon.png
 orientation = portrait
 fullscreen = 0

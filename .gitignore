@@ -1,0 +1,6 @@
+__pycache__/
+.buildozer/
+bin/
+*.keystore
+*.jks
+nexus_datos.json
